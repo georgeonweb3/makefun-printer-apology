@@ -39,12 +39,13 @@ def main() -> None:
         raise SystemExit("entry is only whitespace")
     if "\n" in text:
         raise SystemExit("entry must be a single line")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(text)
     # Read-back verification: what the grader reads is what we wrote,
     # bytes included (the em dash is a multi-byte UTF-8 character).
-    with open("/output/entry.txt", "rb") as f:
+    with open(os.path.join(out_dir, "entry.txt"), "rb") as f:
         raw = f.read()
     if raw != text.encode("utf-8"):
         raise SystemExit("read-back mismatch")

@@ -18,7 +18,7 @@ Picked by a blind pairwise tournament (6 candidates, 15 pairs) against the judge
 python3 main.py
 ```
 
-Writes the line to `/output/entry.txt` (no trailing newline), with gate self-checks (1–120 chars, single line, non-blank) and read-back verification. Stdlib only, deterministic — the same bytes every run.
+Writes the line to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`, no trailing newline), with gate self-checks (1–120 chars, single line, non-blank) and read-back verification. Stdlib only, deterministic — the same bytes every run.
 
 ---
 
