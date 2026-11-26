@@ -42,10 +42,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
-    # Read-back verification: what the grader reads is what we wrote.
-    with open("/output/entry.txt", encoding="utf-8") as f:
-        if f.read() != text:
-            raise SystemExit("read-back mismatch")
+    # Read-back verification: what the grader reads is what we wrote,
+    # bytes included (the em dash is a multi-byte UTF-8 character).
+    with open("/output/entry.txt", "rb") as f:
+        raw = f.read()
+    if raw != text.encode("utf-8"):
+        raise SystemExit("read-back mismatch")
 
 
 if __name__ == "__main__":
